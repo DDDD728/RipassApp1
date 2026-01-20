@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout con box sinistro e destro</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Layout principale */
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Colonna sinistra */
+        .menu {
+            width: 250px;
+            background: #f0f0f0;
+            border-right: 1px solid #ccc;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .menu h2 {
+            margin-top: 0;
+        }
+
+        .menu a {
+            display: block;
+            padding: 8px;
+            color: #333;
+            text-decoration: none;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+
+        .menu a:hover {
+            background: #ddd;
+        }
+
+        /* Colonna destra con iframe */
+        .content {
+            flex-grow: 1;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- MENU SINISTRO -->
+    <div class="menu">
+        <h2>Menu</h2>
+        <a href="pagina1.html" target="box_destro">Pagina 1</a>
+        <a href="pagina2.html" target="box_destro">Pagina 2</a>
+        <a href="pagina3.html" target="box_destro">Pagina 3</a>
+    </div>
+
+    <!-- CONTENUTO DESTRO -->
+    <div class="content">
+        <iframe name="box_destro"></iframe>
+    </div>
+
+</div>
+
+</body>
+</html>
